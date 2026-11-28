@@ -66,6 +66,7 @@ foreign {
 
 protected class View <: RemoteData {
     protected var isDestroyed_inner__: Bool = false
+    private var instanceId_inner__: Int32 = -1
 
     protected static func create(view: View): Unit {
         unsafe {
@@ -95,6 +96,7 @@ protected class View <: RemoteData {
 
     protected init(id: Int64) {
         super(id)
+        instanceId_inner__ = unsafe { FfiOHOSAceFrameworkNativeViewGetInstanceId(id) }
     }
 
     func getElementId(): Int32 {
@@ -102,7 +104,7 @@ protected class View <: RemoteData {
     }
 
     func getInstanceId(): Int32 {
-        unsafe { FfiOHOSAceFrameworkNativeViewGetInstanceId(getID()) }
+        instanceId_inner__
     }
 
     protected func markNeedUpdate(): Unit {
